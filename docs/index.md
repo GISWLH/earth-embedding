@@ -13,15 +13,15 @@ emb = get_embedding("prithvi", spatial=spatial, temporal=temporal, output=output
 Use `get_embedding` for one model, `compare_embeddings` for several models,
 and `plot_embedding_comparison` to display their results together.
 
-![Sentinel-2 reference and 22 real model outputs](assets/comparison/all-models.webp)
+![Sentinel-2 reference and 22 real model outputs](assets/readme/gallery.webp)
 
 [Run the comparison tutorial](tutorials/model-comparison.md) ·
 [Hugging Face weights and official resources](model-resources.md) ·
 [Quickstart](quickstart.md)
 
 The gallery contains real image/product features and location inference over
-the same Wuhan extent. Each panel uses its own PCA colors and spatial support;
-this qualitative view is not a model ranking.
+the same Wuhan extent. Each panel uses its own PCA colors (PC1 as lightness,
+PC2/PC3 as hue) and spatial support; this qualitative view is not a model ranking.
 
 <picture>
   <source media="(max-width: 760px)" srcset="assets/brand/how-it-works-mobile.svg">
@@ -39,7 +39,7 @@ classification, and executed notebooks](tutorials/real-demos.md). A complete
 6,336-cell Bay Area grid is bundled; the first map and downstream probe run on CPU
 without credentials.
 
-![Bay Area two-fold spatial classification demo](assets/demos/bayarea-classification.png)
+![Bay Area two-fold spatial classification demo](assets/readme/bayarea-classification.webp)
 
 | Your input | Entry point | Guide |
 | --- | --- | --- |

@@ -10,10 +10,15 @@ The format is based on Keep a Changelog, and the project follows Semantic Versio
 
 ### Visual identity, complete demo grid and repository layout
 
-- Replace the README header with a hand-drawn Excalidraw banner and introduce a
-  matching logo (globe in vector brackets breaking into embedding cells); redraw the
-  "how it works" and real-data workflow diagrams in the same style. All artwork lives
-  in `docs/assets/brand/` with editable sources, mobile variants and font licenses.
+- Replace the README header with a pixel-art banner and introduce a matching logo
+  (a Natural Earth globe in vector brackets whose lower-right quarter is quantised into
+  embedding cells); redraw the "how it works" and real-data workflow diagrams in the same
+  style. All artwork is drawn from code (`scripts/render_brand.py`, `scripts/brand/`)
+  as crisp transparent SVGs with light, dark and narrow-screen variants.
+- Redesign the README figures (`scripts/render_readme_figures.py`): the 22-model gallery
+  becomes a grouped contact sheet with a reading guide, and the location-encoder and Bay
+  Area figures use the same pixel chrome. PCA colors use the library helpers and are
+  displayed in OKLab (PC1 lightness, PC2/PC3 hue); provenance is recorded alongside.
 - Rebuild the Bay Area demo as a complete 72 × 88 whole-cell grid (6,336 cells) on the
   official AEF overview grid. The previous lon/lat-box selection clipped the rotated
   UTM grid and left ocean no-data holes, so maps had ragged, missing edges.

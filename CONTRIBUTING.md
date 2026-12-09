@@ -52,7 +52,7 @@ Record which checks ran and which required unavailable resources. Fixtures and m
 
 Keep `README.md`, `README.zh-CN.md`, and `README.ja.md` aligned on supported APIs, counts, status, and scientific scope. All three should be useful starting points. Prefer executable examples with explicit prerequisites over claims that every model works everywhere.
 
-The banner, logo and diagrams have native editable Excalidraw sources under `docs/assets/brand/`. Follow the [artwork guide](docs/assets/brand/README.md) to rebuild exports, and check both desktop and narrow layouts. Keep committed PNGs small: run `python scripts/optimize_images.py docs/assets examples` after regenerating figures or notebooks.
+The pixel-art banner, logo, diagrams and README figures are drawn from code in `scripts/brand/`. Follow the [artwork guide](docs/assets/brand/README.md) to rebuild them with `scripts/render_brand.py` and `scripts/render_readme_figures.py`, and check light, dark and narrow layouts. Keep committed PNGs small: run `python scripts/optimize_images.py docs/assets examples` after regenerating figures or notebooks.
 
 ## Submit a pull request
 

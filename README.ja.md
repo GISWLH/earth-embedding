@@ -1,6 +1,8 @@
 <p align="center">
   <picture>
+    <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-mobile-dark.svg">
     <source media="(max-width: 760px)" srcset="docs/assets/brand/banner-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-dark.svg">
     <img src="docs/assets/brand/banner.svg" width="100%" alt="earth-embedding：画像・位置・プロダクトを一度の Python 呼び出しで地球の埋め込みに">
   </picture>
 </p>
@@ -10,12 +12,12 @@
 </p>
 
 <p align="center">
-  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white"></a>
-  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-267b72"></a>
-  <a href="#モデル一覧"><img alt="22 models" src="https://img.shields.io/badge/Catalog-22%20models-267b72"></a>
-  <a href="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="https://giswlh.github.io/earth-embedding/"><img alt="Docs" src="https://img.shields.io/badge/Docs-online-267b72"></a>
-  <a href="docs/model-resources.md"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-models%20%26%20data-FFD21E"></a>
+  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-267b72?style=flat-square"></a>
+  <a href="#モデル一覧"><img alt="22 models" src="https://img.shields.io/badge/Catalog-22%20models-267b72?style=flat-square"></a>
+  <a href="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/GISWLH/earth-embedding/tests.yml?branch=main&style=flat-square&label=tests"></a>
+  <a href="https://giswlh.github.io/earth-embedding/"><img alt="Docs" src="https://img.shields.io/badge/Docs-online-267b72?style=flat-square"></a>
+  <a href="docs/model-resources.md"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-models%20%26%20data-FFD21E?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -41,7 +43,7 @@ emb = get_embedding("prithvi", spatial=spatial, temporal=temporal, output=Output
 gle = get_embedding("esri_gle", spatial=spatial, output=OutputSpec.grid(), grid_step_m=80)
 ```
 
-| 画像エンコーダー · 16 | 位置エンコーダー · 3 | 事前計算済みプロダクト · 3 |
+| <img src="docs/assets/brand/icon-image.svg" height="22" alt=""> 画像エンコーダー · 16 | <img src="docs/assets/brand/icon-pin.svg" height="22" alt=""> 位置エンコーダー · 3 | <img src="docs/assets/brand/icon-stack.svg" height="22" alt=""> 事前計算済みプロダクト · 3 |
 | :-- | :-- | :-- |
 | 画像 + 期間 → 特徴量。RemoteCLIP、SatMAE、Prithvi-EO-2.0、TerraMind、DOFA、THOR、Galileo、AnySat など。 | 経緯度 → 特徴量。CPU で動作し、画像は不要。SatCLIP、GeoCLIP、Esri GLE。 | 公開済みの埋め込みを読み込み。AlphaEarth / Google Satellite Embedding（GCS から直接取得可）、TESSERA、Copernicus-Embed。 |
 
@@ -159,12 +161,17 @@ print(result.data.shape, result.meta["source_for_point"])  # (1, 64)
 
 ### 22 モデルを同じ地域で
 
-![同じ武漢地域における Sentinel-2 参照画像と 22 のモデル構成](docs/assets/comparison/all-models.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/gallery-dark.webp">
+  <img src="docs/assets/readme/gallery.webp" width="100%" alt="同じ武漢地域における Sentinel-2 参照画像と 22 のモデル構成">
+</picture>
 
-画像エンコーダー、位置エンコーダー、事前計算済みプロダクトを並べて表示します。各パネルの PCA 色は独立で、
-空間的な支持範囲もそのまま残しています。同じ色が同じ特徴やクラスを意味するわけではなく、順位付けの図でも
+画像エンコーダー、事前計算済みプロダクト、位置エンコーダーを並べて表示します。各パネルは独立した PCA
+（上位 3 成分、2–98 パーセンタイルで伸長）で、OKLab 色として PC1 を明度、PC2/PC3 を色相に割り当て、
+ネイティブグリッドのまま表示します。同じ色が同じ特徴やクラスを意味するわけではなく、順位付けの図でも
 ありません。画像・プロダクトのパネルは検証済みの武漢の過去出力を再利用し（日付の違いは図中に表示）、
-位置パネルは新たに推論しました。[入力と再現方法](docs/tutorials/model-comparison.md)。
+位置パネルは新たに推論しました。[入力と再現方法](docs/tutorials/model-comparison.md) ·
+[作図スクリプト](scripts/render_readme_figures.py)。
 
 ```python
 from earth_embedding import compare_embeddings, plot_embedding_comparison
@@ -178,13 +185,17 @@ comparison = compare_embeddings(
 plot_embedding_comparison(comparison, columns=3).savefig("comparison.png", dpi=180)
 ```
 
+`plot_embedding_comparison` は同じ PCA パネルを Matplotlib で RGB として描きます。
 `models=None` でカタログ全体を選べます。[`examples/compare_models.py`](examples/compare_models.py) は年次プロダクトの
 年を自動設定し、図・特徴量配列・実行レポートを保存します（`--models satclip geoclip esri_gle --device cpu` は
 画像も Earth Engine も不要）。
 
 ### 2 つのスケールでの位置エンコーダー
 
-![全球と武漢の座標グリッドにおける SatCLIP、GeoCLIP、Esri GLE](docs/assets/comparison/location-encoders.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/location-encoders-dark.webp">
+  <img src="docs/assets/readme/location-encoders.webp" width="100%" alt="全球と武漢の座標グリッドにおける SatCLIP、GeoCLIP、Esri GLE">
+</picture>
 
 位置エンコーダーの入力は経緯度だけで、模様は学習された地理的事前情報です。領域と間隔は `spatial` と
 `grid_step_m` で変更できます。
@@ -197,7 +208,9 @@ CPU で実行でき、Earth Engine 認証は不要です。SHA-256 で検証さ�
 6,336 セル、2.3 MB）を同梱しています。インストール：`python -m pip install -e ".[demo,aef]"`。
 
 <picture>
+  <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/demo-workflow-mobile-dark.svg">
   <source media="(max-width: 760px)" srcset="docs/assets/brand/demo-workflow-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/demo-workflow-dark.svg">
   <img src="docs/assets/brand/demo-workflow.svg" width="100%" alt="領域または座標から埋め込み、地図へ。特徴量とラベルから空間分割、線形分類器、地図と指標へ">
 </picture>
 
@@ -223,18 +236,16 @@ fig = plot_map(data.samples, pca_colors(gle.data), title="San Francisco Bay Area
 fig.savefig("esri-gle-pca.png", dpi=160)
 ```
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/assets/demos/aef-pca.png" alt="サンフランシスコ湾岸の AEF 2021 PCA マップ"></td>
-    <td width="50%"><img src="docs/assets/demos/esri-gle-pca.png" alt="同じ 6,336 地点の Esri GLE PCA マップ"></td>
-  </tr>
-  <tr>
-    <td><b>AEF 2021</b>：観測に基づく埋め込み。湾、尾根、市街地、デルタの農地が分かれます。</td>
-    <td><b>Esri GLE</b>：同じセルを座標だけから表現。観測年のない滑らかな地理的事前情報です。</td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/bayarea-pca-dark.webp">
+    <img src="docs/assets/readme/bayarea-pca.webp" width="73%" alt="サンフランシスコ湾岸の同じ 6,336 セルに対する AEF 2021 と Esri GLE の PCA マップ">
+  </picture>
+</p>
 
-RGB は 3 つの記述的な主成分であり、**土地被覆クラスではありません**。2 枚の色同士も比較できません。
+**AEF 2021** は観測に基づく埋め込みで、湾、尾根、市街地、デルタの農地が分かれます。**Esri GLE** は同じセルを
+座標だけから表現した、観測年のない滑らかな地理的事前情報です。色は 3 つの記述的な主成分であり、
+**土地被覆クラスではありません**。2 枚の色同士も比較できません。
 `fetch_aef_demo()` で公式 GCS から再取得できます。
 
 **3 · 埋め込み + ラベル → ホールドアウト分類**
@@ -247,7 +258,12 @@ fig = plot_classification(result)
 fig.savefig("bayarea-classification.png", dpi=160)
 ```
 
-![湾岸の WorldCover 参照、フォールド外予測、誤り、混同行列](docs/assets/demos/bayarea-classification.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/bayarea-classification-dark.webp">
+    <img src="docs/assets/readme/bayarea-classification.webp" width="88%" alt="湾岸の WorldCover 参照、フォールド外予測、誤り、混同行列">
+  </picture>
+</p>
 
 | OA | Macro-F1 | Balanced accuracy | 評価 / 緩衝帯 / 評価外 |
 | ---: | ---: | ---: | --- |
@@ -272,7 +288,9 @@ fig.savefig("bayarea-classification.png", dpi=160)
 ## 仕組み
 
 <picture>
+  <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-mobile-dark.svg">
   <source media="(max-width: 760px)" srcset="docs/assets/brand/how-it-works-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-dark.svg">
   <img src="docs/assets/brand/how-it-works.svg" width="100%" alt="画像エンコーダー、位置エンコーダー、事前計算済みプロダクトが共通の Python API を通じて地図化・検索・下流学習につながる">
 </picture>
 
@@ -351,8 +369,8 @@ C2 アダプターの実装はまだ主張していません。
 
 入力契約が明確なアダプター、再現可能な不具合報告、小さな実行例、データ取得の修正、英語・中国語・日本語の
 文書改善を歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) を読むか、公式ソース、ライセンス、重み、具体的な
-用途を添えて [Issue](https://github.com/GISWLH/earth-embedding/issues) を作成してください。バナー、ロゴ、図は
-編集可能な Excalidraw ソースです（[アートワークガイド](docs/assets/brand/README.md)）。
+用途を添えて [Issue](https://github.com/GISWLH/earth-embedding/issues) を作成してください。ピクセルアートの
+バナー、ロゴ、図、README の作図はすべてコードから生成されます（[アートワークガイド](docs/assets/brand/README.md)）。
 
 ## 来歴と謝辞
 

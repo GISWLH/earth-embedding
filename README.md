@@ -1,6 +1,8 @@
 <p align="center">
   <picture>
+    <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-mobile-dark.svg">
     <source media="(max-width: 760px)" srcset="docs/assets/brand/banner-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-dark.svg">
     <img src="docs/assets/brand/banner.svg" width="100%" alt="earth-embedding: imagery, places and products become Earth embeddings in one Python call">
   </picture>
 </p>
@@ -10,12 +12,12 @@
 </p>
 
 <p align="center">
-  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white"></a>
-  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-267b72"></a>
-  <a href="#model-catalog"><img alt="22 models" src="https://img.shields.io/badge/Catalog-22%20models-267b72"></a>
-  <a href="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="https://giswlh.github.io/earth-embedding/"><img alt="Docs" src="https://img.shields.io/badge/Docs-online-267b72"></a>
-  <a href="docs/model-resources.md"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-models%20%26%20data-FFD21E"></a>
+  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-267b72?style=flat-square"></a>
+  <a href="#model-catalog"><img alt="22 models" src="https://img.shields.io/badge/Catalog-22%20models-267b72?style=flat-square"></a>
+  <a href="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/GISWLH/earth-embedding/tests.yml?branch=main&style=flat-square&label=tests"></a>
+  <a href="https://giswlh.github.io/earth-embedding/"><img alt="Docs" src="https://img.shields.io/badge/Docs-online-267b72?style=flat-square"></a>
+  <a href="docs/model-resources.md"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-models%20%26%20data-FFD21E?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -42,7 +44,7 @@ emb = get_embedding("prithvi", spatial=spatial, temporal=temporal, output=Output
 gle = get_embedding("esri_gle", spatial=spatial, output=OutputSpec.grid(), grid_step_m=80)
 ```
 
-| Image encoders · 16 | Location encoders · 3 | Precomputed products · 3 |
+| <img src="docs/assets/brand/icon-image.svg" height="22" alt=""> Image encoders · 16 | <img src="docs/assets/brand/icon-pin.svg" height="22" alt=""> Location encoders · 3 | <img src="docs/assets/brand/icon-stack.svg" height="22" alt=""> Precomputed products · 3 |
 | :-- | :-- | :-- |
 | Imagery + time window → features. RemoteCLIP, SatMAE, Prithvi-EO-2.0, TerraMind, DOFA, THOR, Galileo, AnySat and more. | Longitude, latitude → features, on CPU and without imagery. SatCLIP, GeoCLIP, Esri GLE. | Read published embeddings. AlphaEarth / Google Satellite Embedding (also straight from GCS), TESSERA, Copernicus-Embed. |
 
@@ -162,13 +164,18 @@ provider-paid access (as of July 2026) and annual coverage for 2017–2025; see
 
 ### 22 models, one region
 
-![Sentinel-2 reference and all 22 model configurations over the same Wuhan region](docs/assets/comparison/all-models.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/gallery-dark.webp">
+  <img src="docs/assets/readme/gallery.webp" width="100%" alt="Sentinel-2 reference and all 22 model configurations over the same Wuhan region">
+</picture>
 
-Image encoders, location encoders and precomputed products side by side. Each panel
-has its own PCA colors and keeps its native spatial support, so equal colors do not
-mean equal features or classes; this is a qualitative gallery, not a ranking. Image and
-product panels reuse verified historical Wuhan outputs (dates differ and are labeled);
-location panels are fresh inference. [Inputs and reproduction](docs/tutorials/model-comparison.md).
+Image encoders, precomputed products and location encoders side by side. Each panel is
+its own PCA (three components, 2nd–98th percentile stretch) drawn in OKLab color, with PC1
+as lightness and PC2/PC3 as hue, and keeps its native grid. Equal colors do not mean equal
+features or classes; this is a qualitative gallery, not a ranking. Image and product panels
+reuse verified historical Wuhan outputs (dates differ and are labeled); location panels are
+fresh inference. [Inputs and reproduction](docs/tutorials/model-comparison.md) ·
+[figure script](scripts/render_readme_figures.py).
 
 ```python
 from earth_embedding import compare_embeddings, plot_embedding_comparison
@@ -182,13 +189,17 @@ comparison = compare_embeddings(
 plot_embedding_comparison(comparison, columns=3).savefig("comparison.png", dpi=180)
 ```
 
+`plot_embedding_comparison` draws the same PCA panels with Matplotlib, as RGB.
 `models=None` selects the whole catalog. [`examples/compare_models.py`](examples/compare_models.py)
 sets annual-product years for you and saves the figure, feature arrays and a run report
 (`--models satclip geoclip esri_gle --device cpu` needs no imagery or Earth Engine).
 
 ### Location encoders at two scales
 
-![SatCLIP, GeoCLIP and Esri GLE on shared global and Wuhan coordinate grids](docs/assets/comparison/location-encoders.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/location-encoders-dark.webp">
+  <img src="docs/assets/readme/location-encoders.webp" width="100%" alt="SatCLIP, GeoCLIP and Esri GLE on shared global and Wuhan coordinate grids">
+</picture>
 
 Location encoders see only longitude and latitude; their patterns are learned
 geographic priors. Change the region and spacing with `spatial` and `grid_step_m`.
@@ -202,7 +213,9 @@ at **1,280 m** over the San Francisco Bay Area (about 92 × 113 km, 6,336 cells,
 Install with `python -m pip install -e ".[demo,aef]"`.
 
 <picture>
+  <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/demo-workflow-mobile-dark.svg">
   <source media="(max-width: 760px)" srcset="docs/assets/brand/demo-workflow-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/demo-workflow-dark.svg">
   <img src="docs/assets/brand/demo-workflow.svg" width="100%" alt="Region or coordinates to embedding to map; features and labels to spatial folds, linear classifier, map and metrics">
 </picture>
 
@@ -228,19 +241,18 @@ fig = plot_map(data.samples, pca_colors(gle.data), title="San Francisco Bay Area
 fig.savefig("esri-gle-pca.png", dpi=160)
 ```
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/assets/demos/aef-pca.png" alt="AEF 2021 PCA map of the San Francisco Bay Area"></td>
-    <td width="50%"><img src="docs/assets/demos/esri-gle-pca.png" alt="Esri GLE PCA map of the same 6,336 locations"></td>
-  </tr>
-  <tr>
-    <td><b>AEF 2021</b>: observation-derived embeddings; the bay, ridges, urban areas and Delta farmland separate.</td>
-    <td><b>Esri GLE</b>: the same cells from coordinates alone; a smooth geographic prior with no observation year.</td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/bayarea-pca-dark.webp">
+    <img src="docs/assets/readme/bayarea-pca.webp" width="73%" alt="AEF 2021 and Esri GLE PCA maps of the same 6,336 San Francisco Bay Area cells">
+  </picture>
+</p>
 
-RGB shows three descriptive principal components, **not land-cover classes**, and colors
-are not comparable between the two maps. `fetch_aef_demo()` repeats the official GCS reads.
+**AEF 2021** is observation-derived: the bay, ridges, urban areas and Delta farmland separate.
+**Esri GLE** encodes the same cells from coordinates alone: a smooth geographic prior with no
+observation year. Color shows three descriptive principal components, **not land-cover
+classes**, and is not comparable between the two maps. `fetch_aef_demo()` repeats the
+official GCS reads.
 
 **3 · Embeddings + labels → held-out classification**
 
@@ -252,7 +264,12 @@ fig = plot_classification(result)
 fig.savefig("bayarea-classification.png", dpi=160)
 ```
 
-![WorldCover reference, out-of-fold predictions, errors and confusion matrix for the Bay Area](docs/assets/demos/bayarea-classification.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/bayarea-classification-dark.webp">
+    <img src="docs/assets/readme/bayarea-classification.webp" width="88%" alt="WorldCover reference, out-of-fold predictions, errors and confusion matrix for the Bay Area">
+  </picture>
+</p>
 
 | OA | Macro-F1 | Balanced accuracy | Scored / buffer / not scored |
 | ---: | ---: | ---: | --- |
@@ -278,7 +295,9 @@ All notebooks are stored with real outputs ([execution receipt](docs/validation/
 ## How it works
 
 <picture>
+  <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-mobile-dark.svg">
   <source media="(max-width: 760px)" srcset="docs/assets/brand/how-it-works-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-dark.svg">
   <img src="docs/assets/brand/how-it-works.svg" width="100%" alt="Image encoders, location encoders and precomputed products connect through a shared Python API to mapping, retrieval and downstream learning">
 </picture>
 
@@ -363,8 +382,8 @@ Adapters with explicit input contracts, reproducible failure reports, small exec
 examples, provider-access fixes and English, Chinese or Japanese documentation are all
 welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), or
 [open an issue](https://github.com/GISWLH/earth-embedding/issues) with the model's official
-source, license, checkpoint and a concrete use case. The banner, logo and diagrams are
-editable Excalidraw sources ([artwork guide](docs/assets/brand/README.md)).
+source, license, checkpoint and a concrete use case. The pixel-art banner, logo, diagrams
+and README figures are generated from code ([artwork guide](docs/assets/brand/README.md)).
 
 ## Origin and attribution
 

@@ -1,6 +1,8 @@
 <p align="center">
   <picture>
+    <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-mobile-dark.svg">
     <source media="(max-width: 760px)" srcset="docs/assets/brand/banner-mobile.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/banner-dark.svg">
     <img src="docs/assets/brand/banner.svg" width="100%" alt="earth-embedding：影像、位置与嵌入产品，一次 Python 调用得到地球嵌入">
   </picture>
 </p>
@@ -10,12 +12,12 @@
 </p>
 
 <p align="center">
-  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white"></a>
-  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-267b72"></a>
-  <a href="#模型目录"><img alt="22 models" src="https://img.shields.io/badge/Catalog-22%20models-267b72"></a>
-  <a href="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml"><img alt="Tests" src="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml/badge.svg"></a>
-  <a href="https://giswlh.github.io/earth-embedding/"><img alt="Docs" src="https://img.shields.io/badge/Docs-online-267b72"></a>
-  <a href="docs/model-resources.md"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-models%20%26%20data-FFD21E"></a>
+  <a href="pyproject.toml"><img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="LICENSE"><img alt="Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-267b72?style=flat-square"></a>
+  <a href="#模型目录"><img alt="22 models" src="https://img.shields.io/badge/Catalog-22%20models-267b72?style=flat-square"></a>
+  <a href="https://github.com/GISWLH/earth-embedding/actions/workflows/tests.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/GISWLH/earth-embedding/tests.yml?branch=main&style=flat-square&label=tests"></a>
+  <a href="https://giswlh.github.io/earth-embedding/"><img alt="Docs" src="https://img.shields.io/badge/Docs-online-267b72?style=flat-square"></a>
+  <a href="docs/model-resources.md"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-models%20%26%20data-FFD21E?style=flat-square"></a>
 </p>
 
 <p align="center">
@@ -41,7 +43,7 @@ emb = get_embedding("prithvi", spatial=spatial, temporal=temporal, output=Output
 gle = get_embedding("esri_gle", spatial=spatial, output=OutputSpec.grid(), grid_step_m=80)
 ```
 
-| 影像编码器 · 16 | 位置编码器 · 3 | 预计算产品 · 3 |
+| <img src="docs/assets/brand/icon-image.svg" height="22" alt=""> 影像编码器 · 16 | <img src="docs/assets/brand/icon-pin.svg" height="22" alt=""> 位置编码器 · 3 | <img src="docs/assets/brand/icon-stack.svg" height="22" alt=""> 预计算产品 · 3 |
 | :-- | :-- | :-- |
 | 影像 + 时间窗口 → 特征。RemoteCLIP、SatMAE、Prithvi-EO-2.0、TerraMind、DOFA、THOR、Galileo、AnySat 等。 | 经纬度 → 特征，CPU 即可运行，无需影像。SatCLIP、GeoCLIP、Esri GLE。 | 读取已发布的嵌入。AlphaEarth / Google Satellite Embedding（支持直接读取 GCS）、TESSERA、Copernicus-Embed。 |
 
@@ -155,11 +157,15 @@ print(result.data.shape, result.meta["source_for_point"])  # (1, 64)
 
 ### 22 个模型，同一区域
 
-![同一武汉区域的 Sentinel-2 参考影像与 22 个模型配置](docs/assets/comparison/all-models.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/gallery-dark.webp">
+  <img src="docs/assets/readme/gallery.webp" width="100%" alt="同一武汉区域的 Sentinel-2 参考影像与 22 个模型配置">
+</picture>
 
-影像编码器、位置编码器和预计算产品同图展示。每个面板独立计算 PCA 颜色并保留原生空间支持，
-同色不代表同类特征或类别；这是定性展示，不是排名。影像与产品面板复用已验证的武汉历史输出
-（日期不同，图中已标注），位置面板为新推理结果。[输入与复现](docs/tutorials/model-comparison.md)。
+影像编码器、预计算产品和位置编码器同图展示。每个面板独立做 PCA（前三个主成分，2%–98% 分位拉伸），
+以 OKLab 颜色呈现：PC1 决定明度，PC2/PC3 决定色相，并保留各自的原生网格。同色不代表同类特征或类别；
+这是定性展示，不是排名。影像与产品面板复用已验证的武汉历史输出（日期不同，图中已标注），位置面板为新推理结果。
+[输入与复现](docs/tutorials/model-comparison.md) · [绘图脚本](scripts/render_readme_figures.py)。
 
 ```python
 from earth_embedding import compare_embeddings, plot_embedding_comparison
@@ -173,12 +179,16 @@ comparison = compare_embeddings(
 plot_embedding_comparison(comparison, columns=3).savefig("comparison.png", dpi=180)
 ```
 
+`plot_embedding_comparison` 用 Matplotlib 以 RGB 绘制同样的 PCA 面板。
 `models=None` 选择整个目录。[`examples/compare_models.py`](examples/compare_models.py) 会自动为年度产品设置年份，
 并保存对比图、特征数组和运行报告（`--models satclip geoclip esri_gle --device cpu` 无需影像或 Earth Engine）。
 
 ### 位置编码器的两个尺度
 
-![SatCLIP、GeoCLIP 与 Esri GLE 在全球和武汉坐标网格上的结果](docs/assets/comparison/location-encoders.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/location-encoders-dark.webp">
+  <img src="docs/assets/readme/location-encoders.webp" width="100%" alt="SatCLIP、GeoCLIP 与 Esri GLE 在全球和武汉坐标网格上的结果">
+</picture>
 
 位置编码器只接收经纬度，图中模式是学到的地理先验。可通过 `spatial` 和 `grid_step_m` 调整区域与采样间距。
 
@@ -190,7 +200,9 @@ plot_embedding_comparison(comparison, columns=3).savefig("comparison.png", dpi=1
 共 6,336 个网格，2.3 MB。安装：`python -m pip install -e ".[demo,aef]"`。
 
 <picture>
+  <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/demo-workflow-mobile-dark.svg">
   <source media="(max-width: 760px)" srcset="docs/assets/brand/demo-workflow-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/demo-workflow-dark.svg">
   <img src="docs/assets/brand/demo-workflow.svg" width="100%" alt="区域或坐标到嵌入再到地图；特征与标签经空间分折、线性分类器得到地图与指标">
 </picture>
 
@@ -216,18 +228,15 @@ fig = plot_map(data.samples, pca_colors(gle.data), title="San Francisco Bay Area
 fig.savefig("esri-gle-pca.png", dpi=160)
 ```
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/assets/demos/aef-pca.png" alt="旧金山湾区 AEF 2021 PCA 地图"></td>
-    <td width="50%"><img src="docs/assets/demos/esri-gle-pca.png" alt="相同 6,336 个位置的 Esri GLE PCA 地图"></td>
-  </tr>
-  <tr>
-    <td><b>AEF 2021</b>：来自观测的嵌入，海湾、山脊、城区与三角洲农田清晰分开。</td>
-    <td><b>Esri GLE</b>：仅用坐标编码相同网格，呈现平滑的地理先验，没有观测年份。</td>
-  </tr>
-</table>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/bayarea-pca-dark.webp">
+    <img src="docs/assets/readme/bayarea-pca.webp" width="73%" alt="旧金山湾区同一批 6,336 个网格的 AEF 2021 与 Esri GLE PCA 地图">
+  </picture>
+</p>
 
-RGB 为三个描述性主成分，**不代表地物类别**，两张图的颜色也不可互相比较。`fetch_aef_demo()` 可重新读取官方 GCS。
+**AEF 2021** 来自观测：海湾、山脊、城区与三角洲农田清晰分开。**Esri GLE** 仅用坐标编码相同网格，
+呈现平滑的地理先验，没有观测年份。颜色为三个描述性主成分，**不代表地物类别**，两张图的颜色也不可互相比较。`fetch_aef_demo()` 可重新读取官方 GCS。
 
 **3 · 嵌入 + 标签 → 空间留出分类**
 
@@ -239,7 +248,12 @@ fig = plot_classification(result)
 fig.savefig("bayarea-classification.png", dpi=160)
 ```
 
-![湾区 WorldCover 参考、折外预测、错误分布与混淆矩阵](docs/assets/demos/bayarea-classification.png)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/bayarea-classification-dark.webp">
+    <img src="docs/assets/readme/bayarea-classification.webp" width="88%" alt="湾区 WorldCover 参考、折外预测、错误分布与混淆矩阵">
+  </picture>
+</p>
 
 | OA | Macro-F1 | Balanced accuracy | 评分 / 隔离带 / 不评分 |
 | ---: | ---: | ---: | --- |
@@ -264,7 +278,9 @@ fig.savefig("bayarea-classification.png", dpi=160)
 ## 工作原理
 
 <picture>
+  <source media="(max-width: 760px) and (prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-mobile-dark.svg">
   <source media="(max-width: 760px)" srcset="docs/assets/brand/how-it-works-mobile.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/brand/how-it-works-dark.svg">
   <img src="docs/assets/brand/how-it-works.svg" width="100%" alt="影像编码器、位置编码器和预计算产品通过共享 Python API 连接到制图、检索和下游学习">
 </picture>
 
@@ -338,7 +354,7 @@ fig.savefig("bayarea-classification.png", dpi=160)
 
 欢迎明确输入契约的模型适配器、可复现的故障报告、小型可执行示例、数据访问修复，以及中英日文档改进。
 请先阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，或[提交 Issue](https://github.com/GISWLH/earth-embedding/issues)，
-附上官方来源、许可证、权重和具体用途。头图、标志与示意图均为可编辑的 Excalidraw 源文件（[设计说明](docs/assets/brand/README.md)）。
+附上官方来源、许可证、权重和具体用途。像素风头图、标志、示意图与 README 数据图均由代码生成（[设计说明](docs/assets/brand/README.md)）。
 
 ## 来源与致谢
 

@@ -1,0 +1,287 @@
+{
+  "schema": "earth-embedding-readme-figures-v1",
+  "created_utc": "2026-12-09T10:57:39.355524+00:00",
+  "purpose": "README illustration of existing outputs; not a benchmark",
+  "script_sha256": "d22288e53e6afec8d154ee04217e20e1b405f1ca700f5bd8560754993167c8dc",
+  "pca": "library helpers: rs_embed.comparison._pca_rgb (gallery), earth_embedding.demo.pca_colors (Bay Area); 2nd-98th percentile stretch",
+  "display": {
+    "space": "OKLab",
+    "lightness": [
+      0.4,
+      0.9
+    ],
+    "chroma": 0.13,
+    "hue_rotation_degrees": 240.0,
+    "invalid_cells": "neutral grey"
+  },
+  "resampling": "grids are enlarged by nearest neighbour; the two 10 m products and the Sentinel-2 reference are box-averaged to fit their tiles",
+  "historical_manifest_sha256": "af68bb942b98cd60b40c68c9108fa9fd2f3abf192b75ab7f9d4def61a937b83c",
+  "historical_models": [
+    {
+      "model": "remoteclip",
+      "blocks": [
+        "163c7713b0e9ccd9af768c2d0ccc9ee386918fcb64dbd2f830ff01712033761c",
+        "bf18621143e9e9969b63d822b83e61f50d943ef7c4e60daa5d4a19dc593b2518",
+        "ec1bda3f4a6ecde7796a19b10bfb15bb055ef1440502986bfbb82825ec649e7a",
+        "27379e085c1cc3a9bfd742751ea3bf10f6dfa2b95b2a153cb7783f77012d5715"
+      ]
+    },
+    {
+      "model": "satmae",
+      "blocks": [
+        "adbd26a48740f5dbe505fc19df81a253d104659988017fad19ccf4e747949c99",
+        "eebdad456a3bb46d0c3fe1e5e3ce550c126cb483783402060a28fe8b97adc27f",
+        "14d06bceafb61434132cb82b881662ddf4cf4adb453e54733f1dfe45163accab",
+        "ad8cca80607416f8269781d1e88f9ad2caba95ff3009fc6b84b11c194f3e09c5"
+      ]
+    },
+    {
+      "model": "satmaepp",
+      "blocks": [
+        "f3c56617248fb7d441e3946e6f971c53e9e55a822f566ec30c9f5c10229e6a14",
+        "f2fa92106bc1568cf3bf71cac81bfbb4703f38d8094988a7ead072a8a03a0bc4",
+        "9b9b3fcc3484f0afc1b736c2736771db597d79310e2b4172d71d186eda86efec",
+        "69a30080a14efca53179298dcbfb17151e98847a4aac99401f0f49204a6b7ed5"
+      ]
+    },
+    {
+      "model": "scalemae",
+      "blocks": [
+        "13a70247caffa1a9e6e2d1a8ff102fcb90105d87f78db9f90753b6205e661721",
+        "f8f35182ef91cb8c107f7a04d5a7f82daaf6a1b2d6328c144e42a42dcb6679cd",
+        "5446f82458aaee72633936018ad8c46fcf8dbbaab9a661c3fcfe6416a4b98753",
+        "1763e095bc6843c23b80af8740c5e70a4d9a8ba1bf57a7a572f88e2b2754c1a7"
+      ]
+    },
+    {
+      "model": "wildsat",
+      "blocks": [
+        "a26793209552298475b371dfe5af678a4828f053b9c4eeba0dfa6620345d1955",
+        "15cdd0fca89242cfd19b7ca44108d413ad08efb0f3d706f7c7566716d735fb70",
+        "d9eb9caf6947e1b4b1b7d0071675abde97bdce9736d0d4beb0ffc7a5c7ef5130",
+        "21aa5b72949b4021141b4d35fca82e95b0b93c912d60d46346cad831431f56b1"
+      ]
+    },
+    {
+      "model": "satmaepp_s2_10b",
+      "blocks": [
+        "a5835b48d1462e0dd548afbc6fbf0e853a6f6a09bfd1659099f1ce7c5cbceec9",
+        "20851d50a5cfc8989be31fb9e32eddab452efb556818b7618ac862d5ebacafc2",
+        "0166f6673d13b603df8f6f6cf0f857c40ece54bf2753b62d9bf7f8e10eb5523a",
+        "ac5cb0d7c5875e0d12776e80ea00e19cf6db4db93aae52094eea7c38634f211d"
+      ]
+    },
+    {
+      "model": "prithvi",
+      "blocks": [
+        "2b9877af4fc2169ed899648a4b5f805344dae6fdfea432689eb0994f1bbc58e4",
+        "65aac48676af25de6e9c43d1a50c3afc90527c85fc51857cdab4290ad1363fcd",
+        "2e4c14f36cfdab4e07f00352028994a4e8ca5313ef54d5614f8c77a3c65cdfa2",
+        "cf7d0e548a997daad94a7229471308b560eecc8bfd1010a1924f4227fb52a2fa"
+      ]
+    },
+    {
+      "model": "terrafm",
+      "blocks": [
+        "59a78cb34c233471ab8aa530ee0f1bf77d7a3fd84f4658144db457b760acad9d",
+        "c87f758f9733b85dcd033bcc897fb92ebd703ea7f33f7ac7482b72fd36a6d3b4",
+        "ce90699c5355d36a0332467527da9a95dfa7c02b7d02a5fac42eda367b463cf9",
+        "8cd7751331e081e499ef831868cb3b19b3512de4c2f2288c78b3134aaa6ec3b5"
+      ]
+    },
+    {
+      "model": "terramind",
+      "blocks": [
+        "cb236772dbfb6aae588059550390a7c3a9438bd1546dad57f69204e62bbe94cc",
+        "c1937c49e1fb5b73d79ea0d739db2e1521e333f4a4bac9183a4efe15865fe8dd",
+        "52aa2a6356a7f99d8a0e62df11075efe016b094e0e533840116ef33184226f5c",
+        "fe88b4ec342fe7daea81f838a37aae2022a35492961274c48f6e8413b52a62fc"
+      ]
+    },
+    {
+      "model": "satvision",
+      "blocks": [
+        "0d6a4c5d7db8774ce0e85397fc7344080ee6c7307e19a1c869476bc4a17ad0c2",
+        "69c0a30d94cc786838cc12f2f1526fd1cd95dfcec4f7bea41a2031f6dda0a6ce",
+        "fa2b6e0a251f000e29112de2a1ced89b3be8a479234fb7beca84931adf7680ac",
+        "685a04ac6ac257e4fe0c0ccf972c3bd3cc6ec1dc04b964616001662de078f8ea"
+      ]
+    },
+    {
+      "model": "dofa",
+      "blocks": [
+        "446811317c1c1fc3c9c543670e8a94201862a9d7537611908f2976fb185007ba",
+        "469550e6b02e2d3a2ff8d4a1c1a95cc56094d1de23af8bba569c36cb47a4827d",
+        "c406777c9ce235ca173f3137b64ff6137e09dab9f52fb0318f74e4f34f548cac",
+        "6dab0d46f5eef3f992d79fdd8f248ae6fcb93ec439a28e6edefb5dd7b8294548"
+      ]
+    },
+    {
+      "model": "fomo",
+      "blocks": [
+        "a3ead1cfd4c7c35dea4537f7027771f0423c8623e880e634fd34c57ffae8e820",
+        "301d9fd9a8c1697730bd73810e67dad36cd2e0ebacef5cd554bd15b0551bd176",
+        "d220a01be66e30b34b4cb4cb8988412b4acb2078215db8338678647e3d923b52",
+        "12fd31de9f7501b54ccf84f5689fd4c42a52f8d56dcfeac74e4324225b0dc2dc"
+      ]
+    },
+    {
+      "model": "thor",
+      "blocks": [
+        "52f13ae9ccd4a1086309bcd65a94c3c1370e170a5d1b73d12b55ad8074798197",
+        "9d8e1fd5851cee17b9a8d09b0887f17cdc7bad66d712ceeb1f80604add7f7dda",
+        "f6fc0e7a7af82d2e1989a86eee62ca84a50a61f06c6da6325b0eb1e07a0e0890",
+        "99ede28177b1a25537a37afa76cf80862322cbb769946e1c56f522f400fdefb8"
+      ]
+    },
+    {
+      "model": "galileo",
+      "blocks": [
+        "45eb4458eaab9b540d24fef618e6c62a70ca00826518bf166c7627ea662badc6",
+        "3df9f29d1fa80e896a5f26d04d75e1e3d0b71c2582ae8e66344b3da8d33fb9f8",
+        "826ec061ea6f4f69458edda2665b3dfc510262959859be21ea4db09ff6b58d32",
+        "c4f891d991d9244b6c9a1942b0568ebecec60393e7b4f44d29b97d153aa8fdf0"
+      ]
+    },
+    {
+      "model": "anysat",
+      "blocks": [
+        "2725c5e37b89ee7904079a41126601b1b8e2cc7ed03ab38a256cb7f006b5658b",
+        "a352d84b1468e0aa74c864d80613c021d7950fa8d08da0735caeb8aafa096b47",
+        "6b9e5c2a85a91c02194582a79ebc32dc3ae6d49a8242ab16d6e551ed18ced20b",
+        "3ebf0380f161dd887872a2f617f7f4114d1382bb05dc9ac781929323a9bfdca0"
+      ]
+    },
+    {
+      "model": "agrifm",
+      "blocks": [
+        "35fe6425dcb92289b957b39e4fb3247878eff7c24f4279e4d35fd300e88b824c",
+        "dc5909d2f7cb2986fa830581506bb4f5706978819b01c15ae423b5e9ac582067",
+        "481bfcf6f1aa79b3a7771c0958d3eac8ffefe432bd65bc81568c6d1543721e36",
+        "f2bc4d8aace8273112a15761176e4a9c7aa7840a72de63862fc7dd0b8dc222c9"
+      ]
+    },
+    {
+      "model": "gse",
+      "blocks": [
+        "92566ffffa6f88a57825b41f1dcd4b81c8d3bc6eb9ace713b9e0e2f016ee12fe",
+        "d8348e07f2e400f1ddf17aea80b22b789cd4af762c1fe61f408cee347203487e",
+        "80836501eb180fa2c01dc1f9b2c54572e9ba7af9e70bafc8a88715a9b974c43f",
+        "a2d6abbf66c1073f748963feab5a4aa60e3c60b2cd99d3e496a04ea53140fe07"
+      ]
+    },
+    {
+      "model": "tessera",
+      "blocks": [
+        "0e2bd550d8a50f08b59dae838c449ab85493d7a278598e1fe4e70b71ddf0b445",
+        "82b8ebf2b9fe26d2078aef4ec4376e3d5974b9c3f3390fded5096ed3f132a462",
+        "9c7676acfb6cd870f1c221e0808f44a44742767aedeb02fc82fdaf7b292dc7a6",
+        "457f9478cd31f26a56a48d6d4e5c11ab7b86c487d5b16e83900c4fb99cd40ccc"
+      ]
+    },
+    {
+      "model": "copernicus",
+      "blocks": [
+        "9cb55ced62d639f3ab27a9b8725a4eadf465516e6be47600097ae39bbb70e401"
+      ]
+    }
+  ],
+  "location_runs": [
+    {
+      "model": "satclip",
+      "area": "global",
+      "query_grid_hw": [
+        80,
+        180
+      ],
+      "embedding_sha256": "dac455924ed2fbd7d11070831444fa15887d099e502dd8a2cd46bdd1d3b03a9f"
+    },
+    {
+      "model": "geoclip",
+      "area": "global",
+      "query_grid_hw": [
+        80,
+        180
+      ],
+      "embedding_sha256": "6f759a5149b84731faa82f85c2c1cc4127548f3257da768ba858595c79fb0edb"
+    },
+    {
+      "model": "esri_gle",
+      "area": "global",
+      "query_grid_hw": [
+        80,
+        180
+      ],
+      "embedding_sha256": "9266fb9b524cea7c4e0341f0da55cf5589d411d733d8d8614ebbc6d9e7732795"
+    },
+    {
+      "model": "satclip",
+      "area": "wuhan",
+      "query_grid_hw": [
+        48,
+        64
+      ],
+      "embedding_sha256": "2723c1722253b537feb7000fd965a866eba5f147b6ce61deee53dbd5e0bb8e27"
+    },
+    {
+      "model": "geoclip",
+      "area": "wuhan",
+      "query_grid_hw": [
+        48,
+        64
+      ],
+      "embedding_sha256": "afb0e370fd7ecd227cafcde62fed9e599613d92bbe82ba05df0dab8ee1420ab9"
+    },
+    {
+      "model": "esri_gle",
+      "area": "wuhan",
+      "query_grid_hw": [
+        48,
+        64
+      ],
+      "embedding_sha256": "61021709146c66134f75880900fefd01c56eadce0a836ba427d0d5997ee81705"
+    }
+  ],
+  "bayarea_metrics": {
+    "oa": 0.936445056837754,
+    "macro_f1": 0.9163557541608149,
+    "balanced_accuracy": 0.9262857730967446,
+    "scored": 5806,
+    "confusion_matrix": [
+      [
+        799,
+        23,
+        4,
+        3
+      ],
+      [
+        65,
+        3154,
+        127,
+        23
+      ],
+      [
+        0,
+        90,
+        470,
+        3
+      ],
+      [
+        3,
+        24,
+        4,
+        1014
+      ]
+    ]
+  },
+  "images": {
+    "gallery.webp": "8b97fd765e8e02dc38e87f2330913190b1baee9dc0722cb237b9ebddf97a46ad",
+    "gallery-dark.webp": "358ed5f2451262b9f44374dde79bb3052178ba975fe6bccf78008d86ba797ef4",
+    "location-encoders.webp": "a2c44ff6af131e753bd8a4ca349e4d5c7db8c36b7e92cc1c5b6eaffe5519e59b",
+    "location-encoders-dark.webp": "dc3431495252df7937ab8cc37d6eb416c04c3aa785181751f7d5442144ae7223",
+    "bayarea-pca.webp": "efe5f9e324db1885d5332b5ec69771be2e1b3798fb931d254a5de3a3280e92f7",
+    "bayarea-pca-dark.webp": "b5d24f477acb6d2958c505df27233f63bf46ac0823d8d1952d67670f1c28023e",
+    "bayarea-classification.webp": "853c800f6d2c6e29ca2dbeb875930d30a705cb1b19ec7841c0e352285739c97d",
+    "bayarea-classification-dark.webp": "5500206e4a0ee07baed85dc4d0dd9cd4c18f37316b635888131441d9e37ad43b"
+  }
+}
