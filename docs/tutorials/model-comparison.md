@@ -48,6 +48,7 @@ Different visual texture, feature dimensions, or apparent detail do not establis
 downstream accuracy. Query spacing for location encoders is sampling density,
 not a claim of learned physical resolution.
 
+[Compare two layers with a curtain](../explorer.md) ·
 [Download the full-resolution figure](../assets/comparison/all-models.webp) ·
 [Read the source hashes and run provenance](../assets/comparison/provenance.json)
 

@@ -170,7 +170,8 @@ print(result.data.shape, result.meta["source_for_point"])  # (1, 64)
 （上位 3 成分、2–98 パーセンタイルで伸長）で、OKLab 色として PC1 を明度、PC2/PC3 を色相に割り当て、
 ネイティブグリッドのまま表示します。同じ色が同じ特徴やクラスを意味するわけではなく、順位付けの図でも
 ありません。画像・プロダクトのパネルは検証済みの武漢の過去出力を再利用し（日付の違いは図中に表示）、
-位置パネルは新たに推論しました。[入力と再現方法](docs/tutorials/model-comparison.md) ·
+位置パネルは新たに推論しました。[インタラクティブ版](https://giswlh.github.io/earth-embedding/latest/explorer/)では、
+カーテンをスライドして 2 つのレイヤーを見比べ、粒度を変えられます · [入力と再現方法](docs/tutorials/model-comparison.md) ·
 [作図スクリプト](scripts/render_readme_figures.py)。
 
 ```python

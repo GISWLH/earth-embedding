@@ -15,6 +15,7 @@ and `plot_embedding_comparison` to display their results together.
 
 ![Sentinel-2 reference and 22 real model outputs](assets/readme/gallery.webp)
 
+[Open the interactive explorer](explorer.md) ·
 [Run the comparison tutorial](tutorials/model-comparison.md) ·
 [Hugging Face weights and official resources](model-resources.md) ·
 [Quickstart](quickstart.md)

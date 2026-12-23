@@ -174,7 +174,9 @@ its own PCA (three components, 2nd–98th percentile stretch) drawn in OKLab col
 as lightness and PC2/PC3 as hue, and keeps its native grid. Equal colors do not mean equal
 features or classes; this is a qualitative gallery, not a ranking. Image and product panels
 reuse verified historical Wuhan outputs (dates differ and are labeled); location panels are
-fresh inference. [Inputs and reproduction](docs/tutorials/model-comparison.md) ·
+fresh inference. [Interactive explorer](https://giswlh.github.io/earth-embedding/latest/explorer/): drag a
+curtain between two layers and change their grain ·
+[inputs and reproduction](docs/tutorials/model-comparison.md) ·
 [figure script](scripts/render_readme_figures.py).
 
 ```python

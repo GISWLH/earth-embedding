@@ -165,6 +165,7 @@ print(result.data.shape, result.meta["source_for_point"])  # (1, 64)
 影像编码器、预计算产品和位置编码器同图展示。每个面板独立做 PCA（前三个主成分，2%–98% 分位拉伸），
 以 OKLab 颜色呈现：PC1 决定明度，PC2/PC3 决定色相，并保留各自的原生网格。同色不代表同类特征或类别；
 这是定性展示，不是排名。影像与产品面板复用已验证的武汉历史输出（日期不同，图中已标注），位置面板为新推理结果。
+[交互式浏览器](https://giswlh.github.io/earth-embedding/latest/explorer/)：拖动卷帘对比两个图层，并切换粒度 ·
 [输入与复现](docs/tutorials/model-comparison.md) · [绘图脚本](scripts/render_readme_figures.py)。
 
 ```python

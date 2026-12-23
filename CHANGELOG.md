@@ -8,6 +8,16 @@ The format is based on Keep a Changelog, and the project follows Semantic Versio
 
 ## [Unreleased]
 
+### Interactive explorer
+
+- Add an [interactive explorer](docs/explorer.md) to the documentation: a curtain between
+  two layers of the same area, with every model type selectable on each side and a grain
+  control that averages native vectors into shared coarser cells. It covers the 22-model
+  Wuhan region, the global location encoders and the Bay Area land-cover demo.
+- Add `scripts/build_explorer_assets.py`, which derives the images and manifest from outputs
+  already published here. It also tests the stored orientation of each archived Wuhan grid;
+  SatMAE, both SatMAE++ configurations, ScaleMAE and SatVision are marked as unconfirmed.
+
 ### Visual identity, complete demo grid and repository layout
 
 - Replace the README header with a pixel-art banner and introduce a matching logo

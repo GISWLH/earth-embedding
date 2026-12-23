@@ -55,10 +55,13 @@ extra:
     alias: true
 
 extra_javascript:
+  - path: javascripts/explorer.js
+    defer: true
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/explorer.css
 
 not_in_nav: |
   /assets/brand/README.md
@@ -71,6 +74,7 @@ nav:
   - Home:
       - Overview: index.md
       - Quickstart: quickstart.md
+      - Interactive explorer: explorer.md
       - Multi-model comparison: tutorials/model-comparison.md
       - Real data tutorials: tutorials/real-demos.md
       - Research connections: research.md
