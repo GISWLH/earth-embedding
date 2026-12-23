@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://giswlh.github.io/earth-embedding/dev/tutorials/model-comparison/">
       
       
-        <link rel="prev" href="../../quickstart/">
+        <link rel="prev" href="../../explorer/">
       
       
         <link rel="next" href="../real-demos/">
@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/brand/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -61,7 +61,9 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+      <link rel="stylesheet" href="../../stylesheets/explorer.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -395,6 +397,8 @@
       
         
       
+        
+      
     
     
     
@@ -467,6 +471,34 @@
     
   
     Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive explorer
   
 
     
@@ -2370,7 +2402,8 @@ stretch. <strong>A red feature in one panel has no shared meaning with red in an
 Different visual texture, feature dimensions, or apparent detail do not establish
 downstream accuracy. Query spacing for location encoders is sampling density,
 not a claim of learned physical resolution.</p>
-<p><a href="../../assets/comparison/all-models.webp">Download the full-resolution figure</a> ·
+<p><a href="../../explorer/">Compare two layers with a curtain</a> ·
+<a href="../../assets/comparison/all-models.webp">Download the full-resolution figure</a> ·
 <a href="../../assets/comparison/provenance.json">Read the source hashes and run provenance</a></p>
 <h2 id="start-with-a-small-selection">Start with a small selection<a class="headerlink" href="#start-with-a-small-selection" title="Permanent link">&para;</a></h2>
 <p>Install the plotting extra and each selected model's runtime. Location-only
@@ -2560,6 +2593,8 @@ hashes. No model weights are redistributed with these illustrations.</p>
     
     
       <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/explorer.js" defer></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       

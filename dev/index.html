@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="assets/brand/logo.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -59,7 +59,9 @@
     
       <link rel="stylesheet" href="stylesheets/extra.css">
     
-    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+      <link rel="stylesheet" href="stylesheets/explorer.css">
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -393,6 +395,8 @@
       
         
       
+        
+      
     
     
     
@@ -465,6 +469,34 @@
     
   
     Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive explorer
   
 
     
@@ -2211,7 +2243,8 @@
 Use <code>get_embedding</code> for one model, <code>compare_embeddings</code> for several models,
 and <code>plot_embedding_comparison</code> to display their results together.</p>
 <p><img alt="Sentinel-2 reference and 22 real model outputs" src="assets/readme/gallery.webp" /></p>
-<p><a href="tutorials/model-comparison/">Run the comparison tutorial</a> ·
+<p><a href="explorer/">Open the interactive explorer</a> ·
+<a href="tutorials/model-comparison/">Run the comparison tutorial</a> ·
 <a href="model-resources/">Hugging Face weights and official resources</a> ·
 <a href="quickstart/">Quickstart</a></p>
 <p>The gallery contains real image/product features and location inference over
@@ -2360,6 +2393,8 @@ earth-embedding<span class="w"> </span>models<span class="w"> </span>--json
     
     
       <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="javascripts/explorer.js" defer></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
